@@ -4,3 +4,7 @@ dist/
 .env
 .env.production
 npm-debug.log*
+
+# Raw project renders waiting to be added; only resized copies in public/ get committed
+inbox/*
+!inbox/README.md

@@ -19,6 +19,23 @@ const allProjects = (await getCollection("projects")).sort((a, b) => a.data.orde
 const index = allProjects.findIndex((p) => p.id === project.id);
 const prev = index > 0 ? allProjects[index - 1] : null;
 const next = index < allProjects.length - 1 ? allProjects[index + 1] : null;
+
+const { process, presentation } = project.data;
+const src = (path: string) => (/^https?:\/\//.test(path) ? path : withBase(path));
+
+let presentationEmbed = "";
+let presentationLink = "";
+if (presentation) {
+  const slides = presentation.match(/docs\.google\.com\/presentation\/d\/(e\/)?([\w-]+)/);
+  if (slides) {
+    presentationEmbed = `https://docs.google.com/presentation/d/${slides[1] ?? ""}${slides[2]}/embed?start=false&loop=false`;
+    presentationLink = presentation;
+  } else if (/\.pdf($|[?#])/i.test(presentation)) {
+    presentationEmbed = presentationLink = src(presentation);
+  } else {
+    presentationLink = src(presentation);
+  }
+}
 ---
 <Layout title={project.data.title}>
   <article class="project">
@@ -29,6 +46,7 @@ const next = index < allProjects.length - 1 ? allProjects[index + 1] : null;
         <p class="eyebrow">{categories[project.data.category]}</p>
         <h1>{project.data.title}</h1>
         {project.data.role && <p class="project-role">{project.data.role}</p>}
+        {project.data.context && <p class="project-context">{project.data.context}</p>}
         {project.data.software.length > 0 && (
           <ul class="tag-list">
             {project.data.software.map((tool) => <li>{tool}</li>)}
@@ -78,6 +96,89 @@ const next = index < allProjects.length - 1 ? allProjects[index + 1] : null;
       <div class="project-body" data-reveal>
         <Content />
       </div>
+
+      {process.length > 0 && (
+        <section class="process">
+          <h2 class="section-label" data-reveal>Process</h2>
+          <ol class="process-steps">
+            {process.map((step, i) => {
+              const hasMedia = !!(step.compare || step.video || step.vimeo_id || step.youtube_id || step.image);
+              return (
+                <li class={`process-step${hasMedia ? "" : " no-media"}`} data-reveal>
+                  <div class="process-text">
+                    <p class="process-index">{String(i + 1).padStart(2, "0")}</p>
+                    <h3>{step.title}</h3>
+                    {step.text.split(/\n\s*\n/).filter(Boolean).map((para) => <p>{para}</p>)}
+                  </div>
+                  {hasMedia && (
+                    <figure class="process-media">
+                      {step.compare ? (
+                        <div class="media-block compare" data-compare>
+                          <img src={src(step.compare.after)} alt={`${step.title}: ${step.compare.after_label}`} loading="lazy" />
+                          <img class="compare-before" src={src(step.compare.before)} alt={`${step.title}: ${step.compare.before_label}`} loading="lazy" />
+                          <span class="compare-label compare-label-before">{step.compare.before_label}</span>
+                          <span class="compare-label compare-label-after">{step.compare.after_label}</span>
+                          <span class="compare-handle" aria-hidden="true"></span>
+                          <input
+                            type="range"
+                            min="0"
+                            max="100"
+                            value="50"
+                            aria-label={`Compare ${step.compare.before_label} and ${step.compare.after_label}`}
+                          />
+                        </div>
+                      ) : step.video ? (
+                        <div class="media-block">
+                          <video src={src(step.video)} autoplay muted loop playsinline preload="metadata" />
+                        </div>
+                      ) : step.vimeo_id ? (
+                        <div class="media-block embed-16x9">
+                          <iframe
+                            src={`https://player.vimeo.com/video/${step.vimeo_id}?title=0&byline=0&portrait=0`}
+                            title={step.title}
+                            allow="autoplay; fullscreen; picture-in-picture"
+                            allowfullscreen
+                            loading="lazy"
+                          />
+                        </div>
+                      ) : step.youtube_id ? (
+                        <div class="media-block embed-16x9">
+                          <iframe
+                            src={`https://www.youtube.com/embed/${step.youtube_id}`}
+                            title={step.title}
+                            allow="autoplay; fullscreen; picture-in-picture"
+                            allowfullscreen
+                            loading="lazy"
+                          />
+                        </div>
+                      ) : (
+                        <div class="media-block">
+                          <img src={src(step.image)} alt={step.title} loading="lazy" />
+                        </div>
+                      )}
+                      {step.caption && <figcaption>{step.caption}</figcaption>}
+                    </figure>
+                  )}
+                </li>
+              );
+            })}
+          </ol>
+        </section>
+      )}
+
+      {presentationLink && (
+        <section class="presentation" data-reveal>
+          <h2 class="section-label">Presentation</h2>
+          {presentationEmbed && (
+            <div class="media-block embed-16x9">
+              <iframe src={presentationEmbed} title={`${project.data.title} presentation`} loading="lazy" allowfullscreen />
+            </div>
+          )}
+          <a class="presentation-link" href={presentationLink} target="_blank" rel="noopener">
+            Open presentation &#8599;
+          </a>
+        </section>
+      )}
 
       {project.data.gallery.length > 0 && (
         <div class="gallery-grid">

@@ -14,6 +14,32 @@ const projects = defineCollection({
     youtube_id: z.string().default(""), // e.g. "dQw4w9WgXcQ" — takes priority over cover_video if set
     cover_video: z.string().default(""),
     gallery: z.array(z.string()).default([]),
+    context: z.string().default(""), // e.g. "SCAD · VSFX 210 · Fall 2026"
+    // Process breakdown, shown as numbered stages under the main video.
+    // Each step uses at most one media source: compare > video > vimeo_id > youtube_id > image.
+    process: z
+      .array(
+        z.object({
+          title: z.string(),
+          text: z.string().default(""),
+          image: z.string().default(""),
+          video: z.string().default(""), // local mp4, plays as a silent loop
+          vimeo_id: z.string().default(""),
+          youtube_id: z.string().default(""),
+          compare: z
+            .object({
+              before: z.string(),
+              after: z.string(),
+              before_label: z.string().default("Before"),
+              after_label: z.string().default("After"),
+            })
+            .optional(),
+          caption: z.string().default(""),
+        })
+      )
+      .default([]),
+    // Google Slides link, a PDF in public/files/, or any other URL (shown as a link).
+    presentation: z.string().default(""),
   }),
 });
 

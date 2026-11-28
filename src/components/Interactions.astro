@@ -104,6 +104,46 @@
     });
   }
 
+  function initCompareSliders() {
+    document.querySelectorAll<HTMLElement>("[data-compare]").forEach((el) => {
+      if (el.dataset.bound) return;
+      el.dataset.bound = "true";
+      const input = el.querySelector<HTMLInputElement>('input[type="range"]');
+
+      const set = (pct: number) => {
+        const value = Math.min(100, Math.max(0, pct));
+        el.style.setProperty("--pos", `${value}%`);
+        if (input) input.value = String(value);
+      };
+      const fromPointer = (e: PointerEvent) => {
+        const rect = el.getBoundingClientRect();
+        set(((e.clientX - rect.left) / rect.width) * 100);
+      };
+
+      input?.addEventListener("input", () => set(Number(input.value)));
+
+      let dragging = false;
+      el.addEventListener("pointerdown", (e) => {
+        dragging = true;
+        el.setPointerCapture(e.pointerId);
+        // On touch, wait for an actual horizontal drag so a tap that starts a
+        // page scroll doesn't jump the divider.
+        if (e.pointerType === "mouse") fromPointer(e);
+      });
+      el.addEventListener("pointermove", (e) => {
+        if (dragging) fromPointer(e);
+      });
+      el.addEventListener("pointerup", () => {
+        dragging = false;
+        // After the click's own focus handling, so arrow keys keep working.
+        input?.focus({ preventScroll: true });
+      });
+      el.addEventListener("pointercancel", () => {
+        dragging = false;
+      });
+    });
+  }
+
   function initCustomCursor() {
     const supportsCursor =
       window.matchMedia("(hover: hover) and (pointer: fine)").matches &&
@@ -155,7 +195,7 @@
     })();
 
     document.addEventListener("mouseover", (e) => {
-      const target = (e.target as HTMLElement).closest("a, button, [data-carousel-media]");
+      const target = (e.target as HTMLElement).closest("a, button, [data-carousel-media], [data-compare]");
       ring.classList.toggle("is-active", !!target);
 
       // Interactive (non-decorative) iframes — the Vimeo/YouTube embeds on
@@ -184,5 +224,6 @@
   document.addEventListener("astro:page-load", initScrollReveal);
   document.addEventListener("astro:page-load", initHeroCarousel);
   document.addEventListener("astro:page-load", initCategoryFilter);
+  document.addEventListener("astro:page-load", initCompareSliders);
   document.addEventListener("astro:page-load", initCustomCursor);
 </script>
