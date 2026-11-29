@@ -121,6 +121,8 @@
       };
 
       input?.addEventListener("input", () => set(Number(input.value)));
+      // A native image drag fires pointercancel and kills the wipe mid-drag.
+      el.addEventListener("dragstart", (e) => e.preventDefault());
 
       let dragging = false;
       el.addEventListener("pointerdown", (e) => {
@@ -128,19 +130,19 @@
         el.setPointerCapture(e.pointerId);
         // On touch, wait for an actual horizontal drag so a tap that starts a
         // page scroll doesn't jump the divider.
-        if (e.pointerType === "mouse") fromPointer(e);
+        if (e.pointerType === "mouse") {
+          e.preventDefault();
+          fromPointer(e);
+        }
       });
       el.addEventListener("pointermove", (e) => {
         if (dragging) fromPointer(e);
       });
-      el.addEventListener("pointerup", () => {
+      const stop = () => {
         dragging = false;
-        // After the click's own focus handling, so arrow keys keep working.
-        input?.focus({ preventScroll: true });
-      });
-      el.addEventListener("pointercancel", () => {
-        dragging = false;
-      });
+      };
+      el.addEventListener("pointerup", stop);
+      el.addEventListener("pointercancel", stop);
     });
   }
 
@@ -171,7 +173,9 @@
     const RING_DELAY_MS = 90;
     const history: { x: number; y: number; t: number }[] = [];
 
-    document.addEventListener("mousemove", (e) => {
+    // pointermove, not mousemove: mouse events are suppressed while a drag
+    // has captured the pointer (e.g. the compare wipe), which froze the dot.
+    document.addEventListener("pointermove", (e) => {
       mouseX = e.clientX;
       mouseY = e.clientY;
       dot.style.transform = `translate(${mouseX}px, ${mouseY}px) translate(-50%, -50%)`;

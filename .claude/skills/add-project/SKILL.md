@@ -16,6 +16,8 @@ Sources, in order of importance:
 3. **The final video**: a Vimeo ID (preferred, like every other project) or YouTube ID.
 4. If it's school work: course code, course name and term (e.g. `SCAD · VSFX 210 · Fall 2026`) for the `context` line.
 
+**If the work already lives in an organized folder** (e.g. a class folder like `C:\Users\ASUS\Desktop\VFX316\` with a Claude-written summary in it), work from that folder in place; don't make him copy anything into `inbox/`. Look for a summary `.md` first (it usually lists which files are breakdowns, finals and references), then the assignment briefs (`*Brief*.txt`/`.pdf`) for what each project was asked to do. Skip class materials that aren't his work, like professor slides and example images.
+
 Ask only for what's missing, in one message.
 
 **Never invent technical details.** Every technique, setting, tool or decision in the write-up must come from the handoff, his notes, or something visible in the renders. If a step needs a detail you don't have, ask him or leave it out. Don't fill gaps with plausible-sounding pipeline talk.
@@ -39,6 +41,15 @@ Pick the slug: lowercase kebab-case of the title (e.g. `desert-outpost`). It's a
 ```bash
 wsl.exe -d Ubuntu -- bash -c "source ~/.nvm/nvm.sh && rsync -a --exclude node_modules --exclude dist --exclude .astro --exclude .git --exclude _site --exclude inbox /mnt/c/Users/ASUS/Desktop/portfolio-site/ ~/portfolio-site/ && cd ~/portfolio-site && node scripts/prepare-media.mjs '/mnt/c/Users/ASUS/Desktop/portfolio-site/inbox/<project-name>' '/mnt/c/Users/ASUS/Desktop/portfolio-site/public/img/work/<slug>'"
 ```
+
+When images need more than a resize, write a one-off `sharp` script in the scratchpad and run it from `~/portfolio-site` in WSL (copy it in, run it, delete it). Running it from inside `/mnt/c/...` won't find `node_modules`. Useful recipes:
+- Crop burned-in label banners off progress renders (`.extract()`) so before/after pairs line up.
+- Build a contact sheet of on-set photos (`sharp({ create })` + `.composite()`).
+- Turn numbered pass frames (plate → shadow → AO → CG → final) into a slow stepped loop: `sharp(frames, { join: { animated: true } }).webp({ loop: 0, delay: [...] })`. It's an image, so it goes in a step's `image` field.
+
+When calling WSL from Git Bash, `/mnt/c/...` arguments get mangled, so run `wsl.exe` from PowerShell, or put the commands in a `.sh` file and run `wsl.exe -d Ubuntu -- bash /mnt/c/.../script.sh` from PowerShell.
+
+Compare pairs must have the same framing and aspect ratio. Check by viewing both images before using them.
 
 **Loops (`.mp4`)**: copy them to `public/video/<slug>/` only if each is under ~8 MB (the repo is served by GitHub Pages and every file stays in git history). If one is larger, ask him to re-export it (spec in the checklist) or upload it to Vimeo and use `vimeo_id` on that step instead.
 

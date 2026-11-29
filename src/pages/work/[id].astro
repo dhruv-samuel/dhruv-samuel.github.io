@@ -114,8 +114,8 @@ if (presentation) {
                     <figure class="process-media">
                       {step.compare ? (
                         <div class="media-block compare" data-compare>
-                          <img src={src(step.compare.after)} alt={`${step.title}: ${step.compare.after_label}`} loading="lazy" />
-                          <img class="compare-before" src={src(step.compare.before)} alt={`${step.title}: ${step.compare.before_label}`} loading="lazy" />
+                          <img src={src(step.compare.after)} alt={`${step.title}: ${step.compare.after_label}`} loading="lazy" draggable="false" />
+                          <img class="compare-before" src={src(step.compare.before)} alt={`${step.title}: ${step.compare.before_label}`} loading="lazy" draggable="false" />
                           <span class="compare-label compare-label-before">{step.compare.before_label}</span>
                           <span class="compare-label compare-label-after">{step.compare.after_label}</span>
                           <span class="compare-handle" aria-hidden="true"></span>
