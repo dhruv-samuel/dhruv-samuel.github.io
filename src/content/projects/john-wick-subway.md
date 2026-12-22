@@ -2,7 +2,7 @@
 title: "John Wick Subway Lighting"
 role: "Modeling, Lighting & Compositing"
 context: "SCAD · VFX 316 Digital Lighting & Rendering · Fall 2026"
-order: -1
+order: -2
 category: "vfx-3d"
 software: ["Maya", "Arnold", "Nuke", "Blender", "Photoshop", "Python"]
 thumbnail: "/img/work/john-wick-subway.jpg"

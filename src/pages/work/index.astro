@@ -10,11 +10,11 @@ const usedCategories = Object.keys(categories).filter((key) =>
 ) as (keyof typeof categories)[];
 
 // The newest few projects lead as an arrow-controlled carousel, everything
-// else sits in a single grid underneath. The category filter only narrows
-// the grid — the carousel is a fixed set of highlights.
+// else sits in a single grid underneath. Picking a category hides the carousel
+// and lists every project in that category, featured ones included.
 const CAROUSEL_SIZE = 5;
 const carouselItems = allProjects.slice(0, CAROUSEL_SIZE);
-const rest = allProjects.slice(CAROUSEL_SIZE);
+const featured = new Set(carouselItems.map((project) => project.id));
 ---
 <Layout title="Work">
   <section class="work-page">
@@ -79,12 +79,14 @@ const rest = allProjects.slice(CAROUSEL_SIZE);
       )}
 
       <div class="reel-grid">
-        {rest.map((project) => (
+        {allProjects.map((project) => (
           <a
             class="reel-item"
             href={withBase(`/work/${project.id}/`)}
             data-reveal
             data-category={project.data.category}
+            data-featured={featured.has(project.id) ? "true" : undefined}
+            style={featured.has(project.id) ? "display: none" : undefined}
           >
             <div class="media-block reel-media">
               {project.data.thumbnail ? (

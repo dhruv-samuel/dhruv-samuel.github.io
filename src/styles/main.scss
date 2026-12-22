@@ -807,6 +807,11 @@ html[data-theme="light"] .theme-toggle .icon-moon {
   opacity: 1;
 }
 
+/* A featured slide with no Vimeo or YouTube video has nothing to play. */
+.hero-slide[data-vimeo=""][data-youtube=""] .reel-play {
+  display: none;
+}
+
 .reel-category {
   color: var(--accent-secondary);
   font-size: 0.7rem;
