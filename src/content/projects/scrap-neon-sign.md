@@ -2,7 +2,7 @@
 title: "Scrap: CG Neon Sign"
 role: "CG Modeling, Lighting & Rendering"
 context: "Scrap (short film) · made with AI: Claude + Blender MCP"
-order: -1
+order: -3
 category: "vfx-3d"
 software: ["Blender", "Claude", "Blender MCP"]
 thumbnail: "/img/work/scrap-neon-sign.jpg"
@@ -26,6 +26,11 @@ process:
       after: "/img/work/scrap-neon-sign/clay.webp"
       before_label: "Wireframe"
       after_label: "Clay"
+  - title: "Layer by layer"
+    text: |
+      The sign's parts, switched on one at a time: panel, frame ring, back plates, channel walls, script, JUNKYARD tubes, red border and hardware. Then the materials go on and the neon lights up.
+    image: "/img/work/scrap-neon-sign/build-up.webp"
+    caption: "Replayed from the finished Blender scene."
   - title: "The lettering"
     text: |
       A centreline traced from pixels came out kinked, however the tube was set up. Fitting a smooth spline with a constant width fixed it. Where the script crosses itself, the tubes pass over each other with a small depth offset, the way bent glass does.
@@ -35,10 +40,15 @@ process:
     text: |
       Rendered in Cycles, because the tubes have to physically light the inside of the channel letters, and in EEVEE they went black. The dim stretches are noise driving the brightness of one continuous tube, not black paint, and the rust is procedural.
     compare:
-      before: "/img/work/scrap-neon-sign/clay.webp"
-      after: "/img/work/scrap-neon-sign/final.webp"
-      before_label: "Clay"
-      after_label: "Final"
+      - before: "/img/work/scrap-neon-sign/clay.webp"
+        after: "/img/work/scrap-neon-sign/final.webp"
+        before_label: "Clay"
+        after_label: "Final"
+      - before: "/img/work/scrap-neon-sign/lights-off.webp"
+        after: "/img/work/scrap-neon-sign/lights-on.webp"
+        before_label: "Off"
+        after_label: "On"
+    caption: "Drag the second one to switch the neon on. For the off state the neon is swapped for plain glass."
   - title: "In the shot"
     text: |
       The sign hangs in the film's junkyard. My part was the CG sign; teammates composited the shots and rotoscoped the actors in front of it. The grade shown here is temporary.

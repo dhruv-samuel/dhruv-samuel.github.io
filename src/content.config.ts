@@ -1,6 +1,14 @@
 import { defineCollection, z } from "astro:content";
 import { glob } from "astro/loaders";
 
+// One drag-to-compare wipe. Both images need the same framing.
+const wipe = z.object({
+  before: z.string(),
+  after: z.string(),
+  before_label: z.string().default("Before"),
+  after_label: z.string().default("After"),
+});
+
 const projects = defineCollection({
   loader: glob({ pattern: "**/*.md", base: "./src/content/projects" }),
   schema: z.object({
@@ -26,14 +34,7 @@ const projects = defineCollection({
           video: z.string().default(""), // local mp4, plays as a silent loop
           vimeo_id: z.string().default(""),
           youtube_id: z.string().default(""),
-          compare: z
-            .object({
-              before: z.string(),
-              after: z.string(),
-              before_label: z.string().default("Before"),
-              after_label: z.string().default("After"),
-            })
-            .optional(),
+          compare: z.union([wipe, z.array(wipe)]).optional(), // a list stacks several wipes
           caption: z.string().default(""),
         })
       )

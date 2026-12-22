@@ -1,6 +1,7 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import SocialLinks from "../components/SocialLinks.astro";
+import ToolList from "../components/ToolList.astro";
 import { site } from "../site.config";
 import { withBase } from "../lib/url";
 ---
@@ -36,16 +37,7 @@ import { withBase } from "../lib/url";
           </p>
 
           <h2>Software</h2>
-          <ul class="tag-list stacked">
-            <li>Maya</li>
-            <li>Arnold</li>
-            <li>Nuke</li>
-            <li>Houdini</li>
-            <li>Blender</li>
-            <li>After Effects</li>
-            <li>Premiere Pro</li>
-            <li>Photoshop</li>
-          </ul>
+          <ToolList tools={["Maya", "Arnold", "Nuke", "Houdini", "Blender", "After Effects", "Premiere Pro", "Photoshop"]} />
 
           {site.resumeUrl && (
             <a class="button" href={site.resumeUrl} target="_blank" rel="noopener">

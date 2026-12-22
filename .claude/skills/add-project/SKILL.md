@@ -94,7 +94,11 @@ presentation: "/files/desert-outpost/desert-outpost-presentation.pdf"  # or a Go
 Overview: 2–3 short paragraphs.
 ```
 
-Each step takes **one** media field: `compare`, `video`, `vimeo_id`, `youtube_id` or `image`. A step can also have no media.
+Each step takes **one** media field: `compare`, `video`, `vimeo_id`, `youtube_id` or `image`. A step can also have no media. `compare` can also be a list of before/after pairs, which stacks several wipes in one step.
+
+**Software** names show as logos when `src/components/ToolList.astro` has one (PNGs in `public/img/software/`); any other name shows as a text tag. For a new tool, add its official icon from the installed app.
+
+Show as much real process as the material allows, playable where possible: wipes between stages from the same camera, and short looping build-ups.
 
 **Overview** (the markdown body): what the piece is and the brief or goal, his role, and the one idea or challenge that drove it.
 

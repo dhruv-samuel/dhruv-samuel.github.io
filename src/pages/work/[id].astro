@@ -1,5 +1,6 @@
 ---
 import Layout from "../../layouts/Layout.astro";
+import ToolList from "../../components/ToolList.astro";
 import { getCollection, render } from "astro:content";
 import { withBase } from "../../lib/url";
 import { categories } from "../../lib/categories";
@@ -47,11 +48,7 @@ if (presentation) {
         <h1>{project.data.title}</h1>
         {project.data.role && <p class="project-role">{project.data.role}</p>}
         {project.data.context && <p class="project-context">{project.data.context}</p>}
-        {project.data.software.length > 0 && (
-          <ul class="tag-list">
-            {project.data.software.map((tool) => <li>{tool}</li>)}
-          </ul>
-        )}
+        {project.data.software.length > 0 && <ToolList tools={project.data.software} />}
       </header>
 
       {project.data.vimeo_id ? (
@@ -103,6 +100,7 @@ if (presentation) {
           <ol class="process-steps">
             {process.map((step, i) => {
               const hasMedia = !!(step.compare || step.video || step.vimeo_id || step.youtube_id || step.image);
+              const wipes = step.compare ? [step.compare].flat() : [];
               return (
                 <li class={`process-step${hasMedia ? "" : " no-media"}`} data-reveal>
                   <div class="process-text">
@@ -112,21 +110,23 @@ if (presentation) {
                   </div>
                   {hasMedia && (
                     <figure class="process-media">
-                      {step.compare ? (
-                        <div class="media-block compare" data-compare>
-                          <img src={src(step.compare.after)} alt={`${step.title}: ${step.compare.after_label}`} loading="lazy" draggable="false" />
-                          <img class="compare-before" src={src(step.compare.before)} alt={`${step.title}: ${step.compare.before_label}`} loading="lazy" draggable="false" />
-                          <span class="compare-label compare-label-before">{step.compare.before_label}</span>
-                          <span class="compare-label compare-label-after">{step.compare.after_label}</span>
-                          <span class="compare-handle" aria-hidden="true"></span>
-                          <input
-                            type="range"
-                            min="0"
-                            max="100"
-                            value="50"
-                            aria-label={`Compare ${step.compare.before_label} and ${step.compare.after_label}`}
-                          />
-                        </div>
+                      {wipes.length > 0 ? (
+                        wipes.map((wipe) => (
+                          <div class="media-block compare" data-compare>
+                            <img src={src(wipe.after)} alt={`${step.title}: ${wipe.after_label}`} loading="lazy" draggable="false" />
+                            <img class="compare-before" src={src(wipe.before)} alt={`${step.title}: ${wipe.before_label}`} loading="lazy" draggable="false" />
+                            <span class="compare-label compare-label-before">{wipe.before_label}</span>
+                            <span class="compare-label compare-label-after">{wipe.after_label}</span>
+                            <span class="compare-handle" aria-hidden="true"></span>
+                            <input
+                              type="range"
+                              min="0"
+                              max="100"
+                              value="50"
+                              aria-label={`Compare ${wipe.before_label} and ${wipe.after_label}`}
+                            />
+                          </div>
+                        ))
                       ) : step.video ? (
                         <div class="media-block">
                           <video src={src(step.video)} autoplay muted loop playsinline preload="metadata" />

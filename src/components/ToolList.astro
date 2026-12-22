@@ -1,0 +1,35 @@
+---
+import { withBase } from "../lib/url";
+
+// Tools with a logo in public/img/software. Anything else shows as a text tag.
+const logos: Record<string, string> = {
+  "After Effects": "after-effects",
+  Arnold: "arnold",
+  Blender: "blender",
+  Claude: "claude",
+  Houdini: "houdini",
+  Maya: "maya",
+  Nuke: "nuke",
+  Photoshop: "photoshop",
+  "Premiere Pro": "premiere-pro",
+  Python: "python",
+  "Substance Painter": "substance-painter",
+};
+
+interface Props {
+  tools: string[];
+}
+const { tools } = Astro.props;
+---
+<ul class="tool-list">
+  {tools.map((tool) =>
+    logos[tool] ? (
+      <li class="tool" tabindex="0">
+        <img src={withBase(`/img/software/${logos[tool]}.png`)} alt={tool} width="34" height="34" />
+        <span class="tool-name" aria-hidden="true">{tool}</span>
+      </li>
+    ) : (
+      <li class="tool tool-text">{tool}</li>
+    )
+  )}
+</ul>

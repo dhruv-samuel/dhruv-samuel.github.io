@@ -2,7 +2,7 @@
 title: "CG Egg Integration"
 role: "Lighting & Compositing"
 context: "SCAD · VFX 316 Digital Lighting & Rendering · Fall 2026"
-order: 0
+order: -2
 category: "vfx-3d"
 software: ["Maya", "Arnold", "Nuke", "Python"]
 thumbnail: "/img/work/cg-egg-integration.jpg"

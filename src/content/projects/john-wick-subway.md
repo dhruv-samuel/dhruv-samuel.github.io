@@ -2,7 +2,7 @@
 title: "John Wick Subway Lighting"
 role: "Modeling, Lighting & Compositing"
 context: "SCAD · VFX 316 Digital Lighting & Rendering · Fall 2026"
-order: -2
+order: -4
 category: "vfx-3d"
 software: ["Maya", "Arnold", "Nuke", "Blender", "Photoshop", "Python"]
 thumbnail: "/img/work/john-wick-subway.jpg"
@@ -78,6 +78,10 @@ process:
       The rebuild's lighting, added one group at a time: cool lights, then red, then the full frame with the practicals (signs, LED strips and tubes). Each group is split out of the denoised render by its share of the light, so together they add up to the final image.
     video: "/video/john-wick-subway/light-buildup.mp4"
     caption: "Cool → cool and red → full."
+  - title: "Switching moods"
+    text: |
+      The Blender version on a moving camera, switching between the match, golden hour and power cut lighting.
+    video: "/video/john-wick-subway/mood-switch.mp4"
 ---
 A full CG recreation of a subway car from *John Wick: Chapter 4*, lit to match the film frame and then relit into two new moods. It covers two projects from my Digital Lighting and Rendering class at SCAD.
 
