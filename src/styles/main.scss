@@ -168,6 +168,19 @@ p { color: var(--text-muted); margin: 0 0 1em; }
   color: var(--accent);
 }
 
+/* Phones: keep logo, links and theme toggle on one line without side-scrolling. */
+@media (max-width: 480px) {
+  .site-header .wrap { padding: 0 1rem; }
+  .brand-logo { height: 16px; }
+  .site-nav { gap: 1rem; }
+  .site-nav a { font-size: 0.86rem; }
+}
+
+@media (max-width: 360px) {
+  .brand-logo { height: 13px; }
+  .site-nav { gap: 0.75rem; }
+}
+
 .theme-toggle {
   position: relative;
   display: inline-flex;
